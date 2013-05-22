@@ -1,6 +1,6 @@
 Welcome to the energy-monitoring wiki!
 
-# Contents
+## Main contents
 
 * [The vision](Vision)
-* [Technical details](Technical details)
+* [Technical details](Technical-details)
