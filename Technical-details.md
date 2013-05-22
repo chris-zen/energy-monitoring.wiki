@@ -12,10 +12,12 @@ As a general rule, the designs which require microcontrollers will be based on t
 
 ## Nodes
 
-* Power meter
+* [Power meter](Power meter)
 * Gas meter
 * Temperature (indoor)
 * Temperature/Humidity/Daylight (outdoor)
+
+## Base station (formerly central unit)
 
 ## Networks and Services
 
