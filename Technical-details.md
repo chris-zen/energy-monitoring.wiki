@@ -14,17 +14,22 @@ As a general rule, the designs which require microcontrollers will be based on t
 
 Nodes are small devices based on 8 bits Atmel microcontrollers interfacing sensors and managing communications through the RF transceiver. Most of them will work with batteries so low power is a must.
 
-* [Power meter](Power meter)
-* Gas meter
-* Temperature (indoor)
-* Temperature/Humidity/Daylight (outdoor)
+* [[Power meter]]
+* [[Gas meter]]
+* [Temperature (indoor)](Temperature Node)
+* [Temperature/Humidity/Daylight (outdoor)](Outdoor Node)
 
-## Base station (formerly central unit)
+## [[Base station]] (formerly central unit)
 
-This is the responsible for controlling and gathering information from the remote nodes.
+This is the responsible for controlling and gathering information from the remote nodes. Can be divided in two parts:
+
+* Central unit (cpu + ethernet)
+* RF link (microcontroller + transceiver)
+
+This two parts has to be linked via serial port, USB, I2C or SPI (in this case the microcontroller wouldn't be necessary as SPI is the RF transceiver interface).
 
 ## Networks and Services
 
-* Radio-Frequency network
-* LAN services
-* Internet of Things
+* [[Radio-Frequency network]]
+* [[LAN services]]
+* [[Internet of Things]]
