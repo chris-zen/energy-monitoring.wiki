@@ -12,12 +12,16 @@ As a general rule, the designs which require microcontrollers will be based on t
 
 ## Nodes
 
+Nodes are small devices based on 8 bits Atmel microcontrollers interfacing sensors and managing communications through the RF transceiver. Most of them will work with batteries so low power is a must.
+
 * [Power meter](Power meter)
 * Gas meter
 * Temperature (indoor)
 * Temperature/Humidity/Daylight (outdoor)
 
 ## Base station (formerly central unit)
+
+This is the responsible for controlling and gathering information from the remote nodes.
 
 ## Networks and Services
 
