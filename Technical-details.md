@@ -1,6 +1,6 @@
 ## Overview
 
-Here you will find details about the implementation. It is organized according to the general architecture exposed in [the vision page](Vision).
+Here you will find details about the implementation. It is organized according to the general architecture exposed in [the vision page](The vision).
 
 The main inspirations/references for the project come from other open-source projects such as:
 
