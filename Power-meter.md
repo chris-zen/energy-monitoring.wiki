@@ -7,3 +7,14 @@ The following steps will be to design the schematics and the PCB and implement t
 * [ATmega128A-AU](http://www.farnell.com/datasheets/1693866.pdf): [farnell](http://es.farnell.com/atmel/atmega168a-au/mcu-8bit-avr-16k-flash-32tqfp/dp/1841603)
 * [ATmega328-AU](http://www.farnell.com/datasheets/1693866.pdf): [farnell](http://es.farnell.com/atmel/atmega328-au/mcu-8bit-avr-32-k-flash-32tqfp/dp/1972086)
 * [Non-invasive AC current sensor (30A max)](http://arduino.cc/documents/datasheets/E000020_Non-invasiveAC%20currentSensor30A.pdf): [arduino store](http://store.arduino.cc/eu/index.php?main_page=product_info&cPath=6_22&products_id=257)
+## Shopping links
+
+* **DS18B20**: [DealeXtreme](http://dx.com/es/p/ds18b20-temperature-sensor-black-silver-143929)
+* **Arduino Pro Mini 3.3V**: [DealeXtreme](http://dx.com/es/p/pro-mini-atmega328-3-3v-8m-microcontroller-board-for-arduino-blue-156957)
+## Shopping links
+
+* **DS18B20**: [DealeXtreme](http://dx.com/es/p/ds18b20-temperature-sensor-black-silver-143929)
+* **Arduino Pro Mini 3.3V**: [DealeXtreme](http://dx.com/es/p/pro-mini-atmega328-3-3v-8m-microcontroller-board-for-arduino-blue-156957)
+* [1A Low-Dropout Positive
+Fixed Voltage Regulators](http://www.onsemi.com/pub_link/Collateral/NCP1117-D.PDF): [farnell](http://es.farnell.com/jsp/search/productdetail.jsp?sku=2112617)
+* [150mA Low-Noise LDO Regulator](http://www.micrel.com/_PDF/mic5205.pdf): [farnell](http://es.farnell.com/micrel-semiconductor/mic5205-3-3ym5-tr/ic-ldo-150ma-3-3v-ln-sot23-5/dp/1663083)
