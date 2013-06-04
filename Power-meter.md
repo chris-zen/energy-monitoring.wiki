@@ -9,4 +9,5 @@ The following steps will be to design the schematics and the PCB and implement t
 * [Non-invasive AC current sensor (30A max)](http://arduino.cc/documents/datasheets/E000020_Non-invasiveAC%20currentSensor30A.pdf): [arduino store](http://store.arduino.cc/eu/index.php?main_page=product_info&cPath=6_22&products_id=257)
 * [1A Low-Dropout Positive
 Fixed Voltage Regulators](http://www.onsemi.com/pub_link/Collateral/NCP1117-D.PDF): [farnell](http://es.farnell.com/jsp/search/productdetail.jsp?sku=2112617)
-* [150mA Low-Noise LDO Regulator](http://www.micrel.com/_PDF/mic5205.pdf): [farnell](http://es.farnell.com/micrel-semiconductor/mic5205-3-3ym5-tr/ic-ldo-150ma-3-3v-ln-sot23-5/dp/1663083)
+* [MIC5205 150mA Low-Noise LDO Regulator](http://www.micrel.com/_PDF/mic5205.pdf): [farnell](http://es.farnell.com/micrel-semiconductor/mic5205-3-3ym5-tr/ic-ldo-150ma-3-3v-ln-sot23-5/dp/1663083)
+* [SMD Switch](http://www.farnell.com/datasheets/578646.pdf): [farnell](http://es.farnell.com/panasonic/evqq2201w/switch-smd-6-5x6x2mm-3-5n/dp/1821259)
