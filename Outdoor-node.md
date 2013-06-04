@@ -7,7 +7,6 @@ This is an outdoor node measuring external temperature, humidity and daylight. I
 * The minimum amount of 1.2V batteries
 * Small and easy to put into a case
 * The case should be easy to open to replace the battery
-* Use the [DS18B20](http://datasheets.maximintegrated.com/en/ds/DS18B20.pdf) temperature sensor ???
 * Use the DHT11 or DHT22 humidity and temperature sensor
 * Cheap microcontroller, any of
   - [ATtiny84](http://www.atmel.com/Images/8006S.pdf)
@@ -18,7 +17,6 @@ This is an outdoor node measuring external temperature, humidity and daylight. I
 
 ## Shopping links
 
-* **DS18B20**: [DealeXtreme](http://dx.com/es/p/ds18b20-temperature-sensor-black-silver-143929)
 * **Arduino Pro Mini 3.3V**: [DealeXtreme](http://dx.com/es/p/pro-mini-atmega328-3-3v-8m-microcontroller-board-for-arduino-blue-156957)
 * **DHT11**: [1](http://dx.com/p/digital-temperature-and-humidity-sensor-module-blue-3-3v-5v-193260), [2](http://dx.com/es/p/meeeno-dht11-electronic-bricks-temperature-humidity-sensor-module-orange-214232), [3](http://dx.com/p/dht11-temperature-humidity-sensor-module-blue-152481)
 * **DHT22**: [1](http://dx.com/es/p/dht22-2302-digital-temperature-and-humidity-sensor-module-184847), [2](http://dx.com/p/arduino-dht11-digital-temperature-humidity-sensor-138531)
