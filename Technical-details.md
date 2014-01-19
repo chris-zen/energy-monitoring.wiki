@@ -10,6 +10,10 @@ The main inspirations/references for the project come from other open-source pro
 
 As a general rule, the designs which require microcontrollers will be based on those of the Arduino project with slight modifications if required.
 
+More interesting links:
+
+* [Open Home Automation](http://www.openhomeautomation.net/blog/)
+
 ## Nodes
 
 Nodes are small devices based on 8 bits Atmel microcontrollers interfacing sensors and managing communications through the RF transceiver. Most of them will work with batteries so low power is a must.
