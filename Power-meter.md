@@ -11,3 +11,7 @@ The following steps will be to design the schematics and the PCB and implement t
 Fixed Voltage Regulators](http://www.onsemi.com/pub_link/Collateral/NCP1117-D.PDF): [farnell](http://es.farnell.com/jsp/search/productdetail.jsp?sku=2112617)
 * [MIC5205 150mA Low-Noise LDO Regulator](http://www.micrel.com/_PDF/mic5205.pdf): [farnell](http://es.farnell.com/micrel-semiconductor/mic5205-3-3ym5-tr/ic-ldo-150ma-3-3v-ln-sot23-5/dp/1663083)
 * [SMD Switch](http://www.farnell.com/datasheets/578646.pdf): [farnell](http://es.farnell.com/panasonic/evqq2201w/switch-smd-6-5x6x2mm-3-5n/dp/1821259)
+
+## Alternative
+
+As told [here](http://www.panstamp.com/announcements/metergatewayanewapproachforenergymonitoring) the alternative would be to use commercial meters with modbus/RS485 connection from [here](http://www.aliexpress.com/store/910878/search?SearchText=modbus&minPrice=&maxPrice=&filterAllSearch=false&freeShipCountry=)
