@@ -14,6 +14,8 @@ This is an indoor node measuring ambient temperature. It is desirable to be very
   - [ATmega168](http://www.atmel.com/Images/2545S.pdf)
   - [ATmega328](http://www.atmel.com/Images/Atmel-8271-8-bit-AVR-Microcontroller-ATmega48A-48PA-88A-88PA-168A-168PA-328-328P_datasheet_Summary.pdf)
 
+Example of a battery low power device: http://www.panstamp.com/products/battery-board
+
 ## Shopping links
 
 * **DS18B20**: [DealeXtreme](http://dx.com/es/p/ds18b20-temperature-sensor-black-silver-143929)
