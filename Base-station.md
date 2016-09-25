@@ -213,16 +213,16 @@ mosquitto_pub -u 'emonpi' -P 'emonpimqtt2016' -t 'test/topic' -m 'helloWorld'
 	
 If all is working we should see `helloWord`
 
-## Install  emonHub
+## Install emonHub
 
-Install EmonHub dependencies:
+Install dependencies:
 
 ```sh
 sudo apt-get install -y python-pip python-serial python-configobj
 sudo pip install paho-mqtt pydispatcher
 ```
 
-## Install emonHub:
+Install emonHub:
 
 ```sh
 git clone https://github.com/openenergymonitor/emonhub.git && emonhub/install
