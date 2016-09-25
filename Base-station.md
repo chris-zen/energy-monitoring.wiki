@@ -85,7 +85,7 @@ sudo mv /boot/cmdline.txt /boot/original.cmdline.txt
 sudo cp /home/pi/emonpi/cmdline.txt /boot/
 ```
 
-This changes the  a custom cmdline.txt file:
+This changes the cmdline.txt file:
 
 From:
 
@@ -111,3 +111,103 @@ Note changing `elevator=deadline` to `elevator=noop` disk scheduler. Noop that i
 ```sh
 git clone https://github.com/openenergymonitor/avrdude-rpi.git ~/avrdude-rpi && ~/avrdude-rpi/install
 ```
+
+## Memory Setup
+
+Append `gpu_mem=16` to `/boot/config.txt` this caps the RAM available to the GPU. Since we are running headless this will give us more RAM at the expense of the GPU
+
+## Raspberry Pi 3 Compatibility 
+
+The emonPi communicates with the RasPi via GPIO 14/15 which on the Model B,B+ and Pi2 is mapped to UART0. However on the Pi3 these pins are mapped to UART1 since UART0 is now used for the bluetooth module. However UART1 is software UART and baud rate is dependant to clock speed which can change with the CPU load, undervoltage and temperature; therefore not stable enough. One hack is to force the CPU to a lower speed ( add `core_freq=250` to `/boot/cmdline.txt`)which cripples the Pi3 performace. A better solution for the emonPi is to disable BT and map UART1 back to UART0 (ttyAMA0) so we can talk to the emomPi in the same way as before.  
+
+Update to pull in latest firmware and device tree (DT) 
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get dist-upgrade
+sudo rpi-update
+```
+
+To disable Pi3 Bluetooth and restore UART0/ttyAMA0 over GPIOs 14 & 15 modify:
+
+```sh
+sudo nano /boot/config.txt
+```
+	
+Add to the end of the file
+
+```sh
+dtoverlay=pi3-disable-bt
+```
+
+We also need to run to stop BT modem trying to use UART
+
+```sh
+sudo systemctl disable hciuart
+```
+
+See [RasPi device tree commit](https://github.com/raspberrypi/firmware/commit/845eb064cb52af00f2ea33c0c9c54136f664a3e4) for `pi3-disable-bt` and [forum thread discussion](https://www.raspberrypi.org/forums/viewtopic.php?f=107&t=138223)	
+
+Reboot then test serial comms with:
+
+```sh
+sudo minicom -D /dev/ttyAMA0 -b38400
+```
+	
+You should see data from emonPi ATmega328, sending serial `v` should result in emonPi returning it's firmware version and config settings. 
+
+To fix SSHD bug (when using the on board WiFi adapter and NO ethernet). [Forum thread](https://openenergymonitor.org/emon/node/12566). Edit `/etc/ssh/sshd_config` and append:
+
+```
+IPQoS cs0 cs0
+```
+
+## Install mosquitto MQTT
+
+```sh
+wget -qO - http://repo.mosquitto.org/debian/mosquitto-repo.gpg.key | sudo apt-key add -
+wget -qO - http://repo.mosquitto.org/debian/mosquitto-jessie.list | sudo tee /etc/apt/sources.list.d/mosquitto-jessie.list
+sudo apt-get update
+sudo apt-get install mosquitto mosquitto-clients libmosquitto-dev -y
+```
+
+Turn off Mosquitto persistence and enable authentication:
+
+```sh
+sudo nano /etc/mosquitto/mosquitto.conf
+```
+
+Set `persistence false` and add the lines:
+
+```
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+```
+
+Create a password file for MQTT user `emonpi` with:
+
+```sh
+sudo mosquitto_passwd -c /etc/mosquitto/passwd emonpi
+```
+
+Enter password `emonpimqtt2016` (default)
+
+```sh
+sudo chmod 640 /etc/mosquitto/passwd
+```
+
+**Test MQTT**
+
+Open *another shell window* to subscribe to a test topic:
+
+```sh
+mosquitto_sub -v -u 'emonpi' -P 'emonpimqtt2016' -t 'test/topic'
+```
+
+Publish to the test topic :
+
+```sh
+mosquitto_pub -u 'emonpi' -P 'emonpimqtt2016' -t 'test/topic' -m 'helloWorld'
+```
+	
+If all is working we should see `helloWord`
