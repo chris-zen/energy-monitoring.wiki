@@ -246,3 +246,75 @@ We can check data is being posted to MQTT by subscribing to the base topic `emon
 mosquitto_sub -v -u 'emonpi' -P 'emonpimqtt2016' -t 'emon/#'
 ```
 
+## Home Assistant
+
+From [here](https://home-assistant.io/getting-started/installation-raspberry-pi/)
+
+Install dependencies:
+
+```sh
+sudo apt-get install -y python3 python3-venv python3-pip libyaml-dev
+```
+
+Create user:
+
+```sh
+sudo useradd -rm hass
+```
+
+Create installation folder:
+
+```sh
+cd /srv
+sudo mkdir hass
+sudo chown hass:hass hass
+```
+
+Create virtual environment:
+
+```sh
+sudo su -s /bin/bash hass
+cd /srv/hass
+python3 -m venv virtualenv
+source /srv/hass/virtualenv/bin/activate
+```
+
+Install Home Assistant:
+
+```sh
+pip3 install homeassistant
+```
+
+Create start script:
+
+```sh
+su -c 'cat <<EOF >> /etc/systemd/system/home-assistant@hass.service
+[Unit]
+Description=Home Assistant
+After=network.target
+
+[Service]
+Type=simple
+User=%i
+ExecStart=/srv/hass/virtualenv/bin/hass --runner
+SendSIGKILL=no
+RestartForceExitStatus=100
+
+[Install]
+WantedBy=multi-user.target
+EOF'
+```
+
+Reload systemd:
+
+```sh
+sudo systemctl --system daemon-reload
+sudo systemctl enable home-assistant@hass
+sudo systemctl start home-assistant@hass
+```
+
+To see the logs:
+
+```sh
+journalctl -f -u home-assistant@hass
+```
