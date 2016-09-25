@@ -313,6 +313,12 @@ sudo systemctl enable home-assistant@hass
 sudo systemctl start home-assistant@hass
 ```
 
+To check the status:
+
+```sh
+sudo systemctl status home-assistant@hass -l
+```
+
 To see the logs:
 
 ```sh
