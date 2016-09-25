@@ -40,10 +40,11 @@ sudo apt-get upgrade -y
 sudo apt-get install git-core -y
 ```
 
-### emon packages
+### emonpi packages
 
 ```sh
 cd /home/pi
+mkdir data
 git clone https://github.com/openenergymonitor/emonpi
 git clone https://github.com/openenergymonitor/RFM2Pi
 ```
@@ -211,3 +212,37 @@ mosquitto_pub -u 'emonpi' -P 'emonpimqtt2016' -t 'test/topic' -m 'helloWorld'
 ```
 	
 If all is working we should see `helloWord`
+
+## Install  emonHub
+
+Install EmonHub dependencies:
+
+```sh
+sudo apt-get install -y python-pip python-serial python-configobj
+sudo pip install paho-mqtt pydispatcher
+```
+
+## Install emonHub:
+
+```sh
+git clone https://github.com/openenergymonitor/emonhub.git && emonhub/install
+```
+
+```sh
+sudo mv ~/data/emonhub.conf ~/emonhub/conf/emonpi.default.emonhub.conf
+sudo ln -s ~/emonhub/conf/emonpi.default.emonhub.conf ~/data/emonhub.conf
+sudo service emonhub start
+```
+
+Check log file:
+
+```sh
+tail /var/log/emonhub/emonhub.log
+```
+
+We can check data is being posted to MQTT by subscribing to the base topic `emon/#` if new node variable MQTT topic structure is used or `emonhub/#` if old MQTT CSV topic structure is used
+
+```sh
+mosquitto_sub -v -u 'emonpi' -P 'emonpimqtt2016' -t 'emon/#'
+```
+
