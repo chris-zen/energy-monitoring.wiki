@@ -1,14 +1,20 @@
-At the time of this writing I have been living in several houses since the initial vision. Given how few spare time I have for this project, and that I don't have an stable house, I have decided to use the hardware from the [OpenEnergyMonitor](https://openenergymonitor.org) project, specifically the [emonBase](https://shop.openenergymonitor.com/emonbase-web-connected-base-station/) for the base station, and the [emonTH](https://shop.openenergymonitor.com/emonth-433mhz-temperature-humidity-node/) for remote nodes.
+At the time of this writing I have been living in several houses since the initial vision. Given how few spare time I have for this project, and that I don't have an stable house, I have decided to use hardware from other vendors, as well as the open source/hardware project [OpenEnergyMonitor](https://openenergymonitor.org):
+
+- For the temperature and pulse readings from my electricity meter I will use the [emonTH](https://shop.openenergymonitor.com/emonth-433mhz-temperature-humidity-node/)
+- The base station will contain software and configuration from the [emonBase](https://shop.openenergymonitor.com/emonbase-web-connected-base-station/) to receive data from the emonTH and publish it through MQTT.
+- For the per appliance power metering and switching I will use Z-Wave devices, right now evaluating [this one](https://www.amazon.es/gp/product/B00F9X7NLC/ref=pd_sim_60_8?ie=UTF8&psc=1&refRID=KDR3HKJ5YCXRSF84REQK).
+- And [Home Assistant](https://home-assistant.io/) will monitor and control the whole thing.
 
 # Overview
 
-The base station consists of a RaspberryPi with a [RF extension module](https://store-98a75.mybigcommerce.com/rfm69pi-433mhz-raspberry-pi-base-station-receiver-board/).
+The base station consists of a RaspberryPi with a [RF extension module](https://store-98a75.mybigcommerce.com/rfm69pi-433mhz-raspberry-pi-base-station-receiver-board/) and a [Z-Wave USB](https://www.amazon.es/gp/product/B00QJEY6OC/ref=pd_cp_147_2?ie=UTF8&psc=1&refRID=MR9AGVA6CT4W59DNC40K).
 
-Given how many stuff that I don't use is included in the default SD image provided by the official project, and how much outdated the base Raspbian image is, I have decided to create my own SD image with the bare minimum requirements for me:
+Given how many stuff that I don't use is included in the default SD image provided by the official OpenEnergyMonitor project, and how much outdated the base Raspbian image is for it, I have decided to create my own SD image with the bare minimum requirements:
 
 - [Raspbian OS](https://www.raspberrypi.org/downloads/raspbian/)
 - [emonHub](https://github.com/emonhub/emonhub) configured for MQTT.
 - [Home Assistant](https://home-assistant.io/)
+- [Z-Wave support for Home Assistant](https://home-assistant.io/getting-started/z-wave/)
 
 # SD image
 
@@ -329,4 +335,38 @@ And run the following command:
 
 ```sh
 journalctl -f -u home-assistant@hass
+```
+
+## Z-Wave support for Home Assistant
+
+Based on the tutorial at https://home-assistant.io/getting-started/z-wave/
+
+Install requirements:
+
+```sh
+sudo apt-get install cython3 libudev-dev python3-sphinx python3-setuptools
+```
+
+Activate the virtualenv for Home Assistant with the user hass:
+
+```sh
+sudo su hass
+cd /srv/hass/
+source /srv/hass/virtualenv/bin/activate
+```
+
+Upgrade cython (this will take some time):
+
+```sh
+sudo pip3 install --upgrade cython
+```
+
+Install OpenZWave:
+
+```sh
+git clone https://github.com/OpenZWave/python-openzwave.git
+cd python-openzwave
+git checkout python3
+PYTHON_EXEC=$(which python3) make build
+sudo PYTHON_EXEC=$(which python3) checkinstall --pkgname python-openzwave --pkgversion 1.0 --provides python-openzwave
 ```
