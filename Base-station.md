@@ -319,7 +319,13 @@ To check the status:
 sudo systemctl status home-assistant@hass -l
 ```
 
-To see the logs:
+To see the logs, the user needs to belong to the group systemd-journal:
+
+```sh
+sudo usermod -a -G systemd-journal pi
+```
+
+And run the following command:
 
 ```sh
 journalctl -f -u home-assistant@hass
