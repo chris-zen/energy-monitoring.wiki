@@ -344,10 +344,10 @@ Based on the tutorial at https://home-assistant.io/getting-started/z-wave/
 Install requirements:
 
 ```sh
-sudo apt-get install cython3 libudev-dev python3-sphinx python3-setuptools
+sudo apt-get install cython3 libudev-dev python3-sphinx python3-setuptools checkinstall
 ```
 
-Activate the virtualenv for Home Assistant with the user hass:
+Activate the virtualenv for Home Assistant with the user `hass`:
 
 ```sh
 sudo su hass
@@ -368,5 +368,40 @@ git clone https://github.com/OpenZWave/python-openzwave.git
 cd python-openzwave
 git checkout python3
 PYTHON_EXEC=$(which python3) make build
-sudo PYTHON_EXEC=$(which python3) checkinstall --pkgname python-openzwave --pkgversion 1.0 --provides python-openzwave
+sudo PYTHON_EXEC=$(which python3) make install
 ```
+
+Setup udev alias for the USB stick:
+
+Get the vendor, product and serial for your device with the following commands:
+
+```sh
+lsusb
+Bus 001 Device 008: ID 0658:0200 Sigma Designs, Inc.
+...
+
+udevadm info -a -n /dev/ttyACM0 | grep '{serial}' | head -n1
+    ATTRS{serial}=="3f980000.usb"
+```
+
+Add a rule so the serial port for the Z-Wave USB can be accessed through `/dev/zwave`:
+
+```sh
+sudo sh -c 'echo SUBSYSTEM==\"tty\", ATTRS{idVendor}==\"0658\", ATTRS{idProduct}==\"0200\", SYMLINK+=\"zwave\" >/etc/udev/rules.d/90-zwave.rules'
+```
+
+Adding security devices:
+
+Edit your `./openzwave/config/options.xml` file:
+
+```
+  <!-- <Option name="NetworkKey" value="0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F 0x10" /> -->
+```
+
+Uncomment the line:
+
+```
+   <Option name="NetworkKey" value="0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B, 0x0C, 0x0D, 0x0E, 0x0F, 0x10" />
+```
+
+You can replace these values with your own 16 byte network key. For more information on this process see the Open-Zwave wiki article [Adding Security Devices to OZW](https://github.com/OpenZWave/open-zwave/wiki/Adding-Security-Devices-to-OZW).
