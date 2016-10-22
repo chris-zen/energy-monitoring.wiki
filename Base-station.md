@@ -57,7 +57,7 @@ git clone https://github.com/openenergymonitor/RFM2Pi
 
 ### Change hostname
 
-From 'raspberry' to 'emonpi'
+From 'raspberry' to 'smarthome'
 
 ```sh
 sudo nano /etc/hosts
@@ -66,7 +66,7 @@ sudo nano /etc/hostname
 
 ### Change Password
 
-From 'raspberry' to 'emonpi2016'
+From 'raspberry' to 'xxxxxx'
 
 ```sh
 sudo passwd
@@ -268,21 +268,12 @@ Create user:
 sudo useradd -rm hass
 ```
 
-Create installation folder:
-
-```sh
-cd /srv
-sudo mkdir hass
-sudo chown hass:hass hass
-```
-
 Create virtual environment:
 
 ```sh
 sudo su -s /bin/bash hass
-cd /srv/hass
 python3 -m venv virtualenv
-source /srv/hass/virtualenv/bin/activate
+source virtualenv/bin/activate
 ```
 
 Install Home Assistant:
@@ -302,8 +293,8 @@ After=network.target
 [Service]
 Type=simple
 User=%i
-ExecStart=/srv/hass/virtualenv/bin/hass --runner
-SendSIGKILL=no
+ExecStart=/home/hass/virtualenv/bin/hass --runner
+SendSIGKILL=yes
 RestartForceExitStatus=100
 
 [Install]
@@ -351,8 +342,8 @@ Activate the virtualenv for Home Assistant with the user `hass`:
 
 ```sh
 sudo su hass
-cd /srv/hass/
-source /srv/hass/virtualenv/bin/activate
+cd /home/hass/
+source virtualenv/bin/activate
 ```
 
 Upgrade cython (this will take some time):
